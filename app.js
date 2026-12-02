@@ -84,8 +84,8 @@ async function fetchDeveloperData(username) {
   dashboard.classList.add("hidden");
 
   const encodedUser = encodeURIComponent(username);
-  const profileUrl = `https://github.com{encodedUser}`;
-  const reposUrl = `https://github.com{encodedUser}/repos?per_page=100&sort=updated`;
+  const profileUrl = `https://api.github.com/users/${encodedUser}`;
+  const reposUrl = `https://api.github.com/users/${encodedUser}/repos?per_page=100&sort=updated`;
 
   try {
     let profileData, reposData;
