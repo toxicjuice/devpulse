@@ -39,12 +39,12 @@ Top Repositories: ${topRepos.map(r => `${r.name} (${r.stargazers_count} stars) â
   `.trim();
 
   try {
-    const endpoint = `https://googleapis.com{encodeURIComponent(apiKey)}`;
+    const endpoint = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
 
     const response = await fetch(endpoint, {
       method: "POST",
       headers: {
-        "Content-Type": "application/json"
+        "Content-Type": "application/json", "x-goog-api-key": apikey
       },
       body: JSON.stringify({
         contents: [{ parts: [{ text: prompt }] }]
