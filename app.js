@@ -85,7 +85,7 @@ async function fetchDeveloperData(username) {
 
   const encodedUser = encodeURIComponent(username);
   const profileUrl = `https://api.github.com/users/${encodedUser}`;
-  const reposUrl = `https://api.github.com/users/${encodedUser}/repos?per_page=100&sort=updated`;
+const reposUrl = `https://api.github.com/users/${encodedUser}/repos?per_page=100&sort=updated`;
 
   try {
     let profileData, reposData;
