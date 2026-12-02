@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevPulse – GitHub & AI Developer Analytics</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar">
+    <div class="logo">
+      <span class="pulse-dot"></span>
+      <h1>DevPulse</h1>
+    </div>
+    <button id="openSettingsBtn" class="btn-secondary">AI Settings</button>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="container">
+
+    <!-- Search Bar Section -->
+    <section class="search-section">
+      <h2>Analyze Any GitHub Developer</h2>
+      <p>Enter a username to inspect repositories, tech stacks, and get an AI portfolio review.</p>
+      <form id="searchForm" class="search-box">
+        <input 
+          type="text" 
+          id="usernameInput" 
+          placeholder="e.g. torvalds, gaearon, octocat..." 
+          required 
+        />
+        <button type="submit" class="btn-primary">Analyze</button>
+      </form>
+      <p id="statusMessage" class="status-text"></p>
+    </section>
+
+    <!-- Dashboard Results (Hidden until a user is searched) -->
+    <section id="dashboard" class="dashboard hidden">
+
+      <!-- Developer Profile Card -->
+      <div class="card profile-card">
+        <img id="avatar" src="" alt="Developer Avatar" />
+        <div class="profile-info">
+          <h3 id="fullName">Developer Name</h3>
+          <a id="githubLink" href="#" target="_blank">@username</a>
+          <p id="bio">Developer bio goes here...</p>
+          <div class="stats-row">
+            <span><strong id="repoCount">0</strong> Repos</span>
+            <span><strong id="followerCount">0</strong> Followers</span>
+            <span><strong id="followingCount">0</strong> Following</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI Review Card -->
+      <div class="card ai-card">
+        <div class="card-header">
+          <h3>AI Portfolio Review</h3>
+          <button id="runAiBtn" class="btn-ai">Generate AI Insights</button>
+        </div>
+        <div id="aiOutput" class="ai-output">
+          Click "Generate AI Insights" to let the built-in AI evaluate this developer's stack and projects.
+        </div>
+      </div>
+
+      <!-- Two-Column Grid for Languages & Top Repos -->
+      <div class="analytics-grid">
+        
+        <!-- Top Languages Card -->
+        <div class="card">
+          <h3>Top Languages</h3>
+          <div id="languageList" class="language-list">
+            <!-- JavaScript will insert language bars here -->
+          </div>
+        </div>
+
+        <!-- Top Repositories Card -->
+        <div class="card">
+          <h3>Top Repositories</h3>
+          <div id="repoList" class="repo-list">
+            <!-- JavaScript will insert repository cards here -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pop-up Modal for AI API Key Settings -->
+  <div id="settingsModal" class="modal hidden">
+    <div class="modal-content">
+      <h3>Configure Built-In AI</h3>
+      <p>Paste a free Google Gemini API key to enable live AI reviews, or leave blank to use Smart Demo Mode.</p>
+      <input type="password" id="apiKeyInput" placeholder="Paste Gemini API Key here..." />
+      <div class="modal-actions">
+        <button id="closeSettingsBtn" class="btn-secondary">Cancel</button>
+        <button id="saveSettingsBtn" class="btn-primary">Save Key</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Connect JavaScript Files -->
+  <script src="ai.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
