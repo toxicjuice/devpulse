@@ -39,7 +39,7 @@ Top Repositories: ${topRepos.map(r => `${r.name} (${r.stargazers_count} stars) â
   `.trim();
 
   try {
-    const endpoint = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
+    const endpoint = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent";
 
     const response = await fetch(endpoint, {
       method: "POST",
@@ -53,9 +53,11 @@ Top Repositories: ${topRepos.map(r => `${r.name} (${r.stargazers_count} stars) â
     });
 if (!response.ok) {
   const errorData = await response.json();
-  throw new Error(errorData.error?.message || "Gemini API request failed.");
+  throw new Error(
+    `Google Error ${response.status}: ${errorData.error?.message || "Unknown error"}`
+  );
 }
-
+    
     const data = await response.json();
     const aiText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
 
