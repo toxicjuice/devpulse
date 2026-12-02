@@ -39,7 +39,7 @@ Top Repositories: ${topRepos.map(r => `${r.name} (${r.stargazers_count} stars) â
   `.trim();
 
   try {
-    const endpoint = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash:generateContent";
+    const endpoint = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent";
 
     const response = await fetch(endpoint, {
       method: "POST",
