@@ -44,8 +44,9 @@ Top Repositories: ${topRepos.map(r => `${r.name} (${r.stargazers_count} stars) â
     const response = await fetch(endpoint, {
       method: "POST",
       headers: {
-        "Content-Type": "application/json", "x-goog-api-key": apikey
-      },
+  "Content-Type": "application/json",
+  "x-goog-api-key": apiKey
+},
       body: JSON.stringify({
         contents: [{ parts: [{ text: prompt }] }]
       })
