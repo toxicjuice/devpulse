@@ -51,10 +51,10 @@ Top Repositories: ${topRepos.map(r => `${r.name} (${r.stargazers_count} stars) â
         contents: [{ parts: [{ text: prompt }] }]
       })
     });
-
-    if (!response.ok) {
-      throw new Error("Invalid API key or network error. Switching to Smart Demo Mode.");
-    }
+if (!response.ok) {
+  const errorData = await response.json();
+  throw new Error(errorData.error?.message || "Gemini API request failed.");
+}
 
     const data = await response.json();
     const aiText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
