@@ -84,6 +84,10 @@ ${topRepos.map(r =>
       topRepos
     );
 
+    if (error .message && error .message.includes("Failed to fetch")) {
+      return `NETWORK BLOCKED: Your internet provider is blocking our live AI server. Please turn on a VPN (such as 1.1.1.1 WARP or Litron or anyother suitable VPN) and try again.\n\n${fallback}`;
+  }
+
     return `AI REVIEW TEMPORARILY UNAVAILABLE: ${error.message}\n\n${fallback}`;
   }
 }
